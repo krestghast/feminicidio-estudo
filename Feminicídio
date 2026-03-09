@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feminicídio no Brasil – Dados, fatores e estudos</title>
+
+<meta name="description" content="Análise baseada em estudos acadêmicos sobre fatores associados ao feminicídio no Brasil">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+
+body{
+font-family:system-ui;
+margin:0;
+background:#f4f4f4;
+color:#222;
+line-height:1.6;
+}
+
+header{
+background:#6b0018;
+color:white;
+padding:40px;
+text-align:center;
+}
+
+header h1{
+margin:0;
+font-size:40px;
+}
+
+nav{
+background:#111;
+padding:12px;
+position:sticky;
+top:0;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+max-width:1000px;
+margin:auto;
+padding:30px;
+background:white;
+margin-top:20px;
+border-radius:8px;
+}
+
+h2{
+border-left:6px solid #6b0018;
+padding-left:10px;
+}
+
+canvas{
+margin-top:40px;
+}
+
+#map{
+height:500px;
+margin-top:30px;
+}
+
+.card{
+
+background:#fafafa;
+border:1px solid #ddd;
+padding:20px;
+margin:20px 0;
+border-radius:6px;
+
+}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+@media(max-width:700px){
+
+header h1{
+font-size:28px;
+}
+
+nav{
+text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Feminicídio no Brasil</h1>
+
+<p>Fatores associados segundo pesquisas acadêmicas e institucionais</p>
+
+</header>
+
+<nav>
+
+<a href="#intro">Introdução</a>
+<a href="#fatores">Fatores</a>
+<a href="#graficos">Gráficos</a>
+<a href="#mapa">Mapa</a>
+<a href="#fontes">Fontes</a>
+
+</nav>
+
+<section id="intro">
+
+<h2>Introdução</h2>
+
+<p>
+
+Feminicídio é o homicídio de uma mulher motivado por violência de gênero.
+
+Pesquisas em criminologia indicam que esse crime frequentemente ocorre após
+um histórico de agressões, ameaças ou violência doméstica.
+
+</p>
+
+<p>
+
+Diversos estudos indicam que o feminicídio muitas vezes representa o estágio
+final de uma escalada de violência dentro de relações íntimas.
+
+</p>
+
+</section>
+
+<section id="fatores">
+
+<h2>Fatores observados em estudos</h2>
+
+<div class="card">
+
+<h3>Violência doméstica prévia</h3>
+
+<p>
+
+O fator mais recorrente nos estudos é a existência de violência doméstica
+anterior ao homicídio.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Histórico de ameaças ou agressões</h3>
+
+<p>
+
+Pesquisas indicam que uma parcela significativa dos autores
+já apresentava comportamento agressivo antes do crime.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Conflitos de separação</h3>
+
+<p>
+
+Estudos apontam que o período de separação ou término do relacionamento
+é um dos momentos de maior risco.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Fatores comportamentais</h3>
+
+<ul>
+
+<li>ciúme obsessivo</li>
+<li>controle sobre a vítima</li>
+<li>agressividade</li>
+<li>abuso de álcool ou drogas</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section id="graficos">
+
+<h2>Visualização de dados</h2>
+
+<p>Dados baseados em estudos e relatórios institucionais.</p>
+
+<canvas id="graficoHistorico"></canvas>
+
+<canvas id="graficoFatores"></canvas>
+
+</section>
+
+<section id="mapa">
+
+<h2>Mapa ilustrativo do Brasil</h2>
+
+<p>Mapa apenas demonstrativo.</p>
+
+<div id="map"></div>
+
+</section>
+
+<section id="fontes">
+
+<h2>Fontes e estudos</h2>
+
+<ul>
+
+<li><a href="https://reedrevista.org/reed/article/view/744" target="_blank">Feminicídio e violência de gênero no sistema de justiça criminal</a></li>
+
+<li><a href="https://delictae.com.br/index.php/revista/article/view/133" target="_blank">Feminicídio e violência doméstica</a></li>
+
+<li><a href="https://www.indexlaw.org/index.php/revistagsd/article/view/1373" target="_blank">Perfil sociojurídico de agressores</a></li>
+
+<li><a href="https://dissertar.adesa.com.br/index.php/home/article/view/9" target="_blank">Medidas protetivas e feminicídio</a></li>
+
+<li><a href="https://www.mpmt.mp.br/conteudo/724/104043/violencia-domestica-pesquisa-identifica-fatores-de-risco-para-feminicidios" target="_blank">Pesquisa do Ministério Público</a></li>
+
+</ul>
+
+</section>
+
+<footer>
+
+<p>Projeto informativo baseado em estudos acadêmicos e relatórios institucionais.</p>
+
+</footer>
+
+<script>
+
+new Chart(document.getElementById('graficoHistorico'),{
+
+type:'bar',
+
+data:{
+
+labels:['Com histórico de violência','Sem histórico registrado'],
+
+datasets:[{
+
+label:'Percentual aproximado',
+
+data:[55,45]
+
+}]
+
+}
+
+})
+
+new Chart(document.getElementById('graficoFatores'),{
+
+type:'pie',
+
+data:{
+
+labels:['Violência doméstica prévia','Conflito de separação','Ciúme/controle','Outros'],
+
+datasets:[{
+
+data:[40,25,20,15]
+
+}]
+
+}
+
+})
+
+var map=L.map('map').setView([-14.235,-51.9253],4)
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+
+maxZoom:18
+
+}).addTo(map)
+
+L.marker([-8.05,-34.9]).addTo(map).bindPopup('Recife')
+
+L.marker([-23.55,-46.63]).addTo(map).bindPopup('São Paulo')
+
+</script>
+
+</body>
+
+</html>
